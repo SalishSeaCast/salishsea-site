@@ -29,6 +29,7 @@ import arrow
 from pyramid.httpexceptions import HTTPNotFound, HTTPForbidden
 from pyramid.view import view_config
 
+from salishsea_site.views import parse_results_date
 from salishsea_site.views.figures import (
     FigureMetadata,
     FigureGroup,
@@ -562,7 +563,7 @@ def _exclude_missing_dates(dates, figures, figs_type, run_type, model):
 )
 def forecast_publish(request):
     """Render storm surge forecast figures page."""
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     run_date = results_date.shift(days=-1)
     return _data_for_publish_template(
         request,
@@ -583,7 +584,7 @@ def forecast_publish(request):
 )
 def forecast2_publish(request):
     """Render preliminary storm surge forecast figures page."""
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     run_date = results_date.shift(days=-2)
     return _data_for_publish_template(
         request,
@@ -601,7 +602,7 @@ def forecast2_publish(request):
 )
 def forecast_surface_currents(request):
     """Render surface currents tiles forecast figures page."""
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     run_date = results_date.shift(days=-1)
     tile_dates = list(
         arrow.Arrow.range("day", run_date.shift(days=-1), run_date.shift(days=+2))
@@ -625,7 +626,7 @@ def forecast_surface_currents(request):
 )
 def forecast2_surface_currents(request):
     """Render surface currents tiles forecast2 figures page."""
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     run_date = results_date.shift(days=-2)
     tile_dates = list(arrow.Arrow.range("day", run_date, run_date.shift(days=+3)))
     tiles_pdf_url_stub = _calc_tiles_pdf_url_stub(
@@ -647,7 +648,7 @@ def forecast2_surface_currents(request):
 )
 def nowcast_green_surface_currents(request):
     """Render surface currents tiles nowcast-green figures page."""
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     run_date = results_date
     tile_dates = list(arrow.Arrow.range("day", run_date, run_date.shift(days=+3)))
     tiles_pdf_url_stub = _calc_tiles_pdf_url_stub(
@@ -711,7 +712,7 @@ def nowcast_currents_physics(request):
     """Render model research currents and physics evaluation results figures
     page.
     """
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     available_figures = [
         fig
         for fig in currents_physics_figures
@@ -744,7 +745,7 @@ def nowcast_currents_physics(request):
 )
 def nowcast_biology(request):
     """Render model research biology evaluation results figures page."""
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     available_figures = {
         "baynes sound": [
             fig.available("nowcast-agrif", results_date) for fig in baynes_sound_figures
@@ -788,7 +789,7 @@ def nowcast_biology(request):
 )
 def nowcast_timeseries(request):
     """Render model research timeseries evaluation results figures page."""
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     available_figures = timeseries_figure_group.available("nowcast-green", results_date)
     if not any(available_figures):
         raise HTTPNotFound
@@ -811,7 +812,7 @@ def nowcast_timeseries(request):
 )
 def nowcast_comparison(request):
     """Render model and observation comparisons figures page."""
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     ungrouped_figures = [
         fig for fig in comparison_figures if fig.available("nowcast", results_date)
     ]
