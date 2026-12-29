@@ -149,6 +149,7 @@ linkcheck = { cmd = "make clean linkcheck", cwd = "docs/" }
 pyramid_debugtoolbar = ">=4.9,<5"
 # For coding style, repo QA, and pkg management
 black = ">=26.10.1,<27"
+gh = ">=2.108.0,<3"
 hatch = ">=1.18.2,<2"
 pip = ">=26.2.2,<27"
 pre-commit = ">=4.7.0,<5"
