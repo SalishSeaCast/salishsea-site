@@ -127,6 +127,9 @@ venv.bak/
 .pixi/*
 !.pixi/config.toml
 
+# git worktrees
+.worktrees/
+
 # Spyder project settings
 .spyderproject
 .spyproject
