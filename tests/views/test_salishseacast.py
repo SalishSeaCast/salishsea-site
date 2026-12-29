@@ -320,6 +320,7 @@ class TestCurrentsPhysics:
             salishseacast.FigureMetadata, "available", mock_figure_available
         )
         request = get_current_request()
+        request.matchdict = {"results_date": "06nov16"}
         with pytest.raises(HTTPNotFound):
             salishseacast.nowcast_currents_physics(request)
 
@@ -462,6 +463,7 @@ class TestNowcastComparison:
             salishseacast.FigureMetadata, "available", mock_figure_available
         )
         request = get_current_request()
+        request.matchdict = {"results_date": "06nov16"}
         with pytest.raises(HTTPNotFound):
             salishseacast.nowcast_comparison(request)
 

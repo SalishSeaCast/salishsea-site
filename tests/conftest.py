@@ -25,6 +25,6 @@ from pyramid import testing
 
 @pytest.fixture(scope="function")
 def pconfig():
-    config = testing.setUp(request=testing.DummyRequest)
+    config = testing.setUp(request=testing.DummyRequest())
     yield config
     testing.tearDown()
