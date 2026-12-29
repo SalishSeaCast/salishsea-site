@@ -66,11 +66,11 @@ For non-trivial changes (new features, bug fixes, complex refactors):
 1. Create a new Git worktree inside `.worktrees/` at the project root, rather than working directly in the main checkout.
 2. Name the branch descriptively (e.g., `feature/auth-refactor`, `fix/data-loading`).
 3. After creating the worktree, run `pixi install -e dev` inside it to set up the local environment.
-4. Run all tests and builds inside the worktree environment (from the repo root, pass `--manifest-path .worktrees/<name>/pyproject.toml` to `pixi install` and `pixi run` instead of chaining `cd`; note this sets the command's working directory to the worktree).
+4. Run all tests and builds inside the worktree environment (from the repo root, pass `--manifest-path .worktrees/<name>/pyproject.toml` to `pixi install` and `pixi run` instead of chaining `cd`; note this only sets the working directory to the worktree for defined Pixi tasks like `pytest` or `docs`—arbitrary commands such as `python -c` or `gh pr create` still run in the repo root, so either run them from `.worktrees/<name>` or pass explicit flags like `gh pr create --base main --head <branch>`).
 5. When merging a PR from a worktree with `gh pr merge`, omit `--delete-branch` (since `main` is already checked out in the root repo).
 6. Once merged or completed, clean up from the repo root: remove the worktree with `git worktree remove --force .worktrees/<name>` (required because of the untracked `.pixi/` directory), delete the local branch (`git branch -D <branch>` after a squash-merge), and fast-forward `main` with `git pull --ff-only`.
 
 ## Safety & Constraints
-- **Lockfile Integrity:** Do not edit `pixi.lock` manually. If `pyproject.toml` changes, run `pixi install` to re-sync.
+- **Lockfile Integrity:** Do not edit `pixi.lock` manually. If `pyproject.toml` changes, run `pixi install` to re-sync; when bumping a runtime dependency under `[tool.pixi.environments.default.dependencies]`, also run `pixi update <package>` so `dev`, `docs`, and `test-py314` do not remain pinned to an older version in `pixi.lock`.
 - **Environment Isolation:** Do not suggest creating global virtual environments (`venv` or `virtualenv`) or standard Conda environments.
 - **Version Management:** `salishsea_site/__about__.py` is managed via `hatch version` during releases (and should not be edited during regular feature/bugfix work).
