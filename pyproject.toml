@@ -165,6 +165,7 @@ commonmark = "0.9.1.*"
 recommonmark = "0.7.1.*"
 mock = "5.2.0.*"
 pillow = "12.2.0.*"
+gh = ">=2.108.0,<3"
 
 [tool.pixi.feature.dev.tasks]
 pytest = "pytest --randomly-seed=last"
