@@ -19,14 +19,24 @@
 
 """Pyramid web app that serves the salishsea.eos.ubc.ca site"""
 
+import logging
 import os
 
 import sentry_sdk
 from pyramid.config import Configurator
 from pyramid.static import static_view
-from sentry_sdk.integrations.pyramid import PyramidIntegration
+from sentry_sdk.integrations.logging import LoggingIntegration
 
-sentry_sdk.init(dsn=os.environ.get("SENTRY_DSN"), integrations=[PyramidIntegration()])
+sentry_sdk.init(
+    dsn=os.environ.get("SENTRY_DSN"),
+    integrations=[
+        LoggingIntegration(
+            level=None,
+            event_level=logging.ERROR,
+            breadcrumb_level=logging.INFO,
+        ),
+    ],
+)
 
 
 def main(global_config, **settings):
