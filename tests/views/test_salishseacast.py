@@ -680,3 +680,30 @@ class TestNowcastLogs:
         monkeypatch.setenv("NOWCAST_DEBUG_LOG_TOKEN", "super-secret-token")
         response = salishseacast.nowcast_logs(request)
         assert response == "foo"
+
+
+@pytest.mark.usefixtures("pconfig")
+class TestBadResultsDate:
+    """Unit tests ensuring invalid results_date values raise HTTPNotFound."""
+
+    @pytest.mark.parametrize(
+        "view_func",
+        [
+            salishseacast.forecast_publish,
+            salishseacast.forecast2_publish,
+            salishseacast.forecast_surface_currents,
+            salishseacast.forecast2_surface_currents,
+            salishseacast.nowcast_green_surface_currents,
+            salishseacast.nowcast_currents_physics,
+            salishseacast.nowcast_biology,
+            salishseacast.nowcast_timeseries,
+            salishseacast.nowcast_comparison,
+        ],
+    )
+    @pytest.mark.parametrize("date_str", ["19juj16", "31apr26", "29feb25"])
+    def test_invalid_results_date_raises_httpnotfound(self, view_func, date_str):
+        request = get_current_request()
+        request.matchdict = {"results_date": date_str}
+        with pytest.raises(HTTPNotFound) as exc_info:
+            view_func(request)
+        assert exc_info.value.detail == "Invalid results date"

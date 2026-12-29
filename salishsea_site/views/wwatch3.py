@@ -25,6 +25,7 @@ import arrow
 from pyramid.httpexceptions import HTTPNotFound
 from pyramid.view import view_config
 
+from salishsea_site.views import parse_results_date
 from salishsea_site.views.figures import FigureMetadata, FigureGroup
 
 logger = logging.getLogger(__name__)
@@ -98,7 +99,7 @@ def _exclude_missing_dates(dates, figures, figs_type, run_type):
 )
 def forecast_publish(request):
     """Render forecast figures page."""
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     figures_available = wave_height_period_figure_group.available(
         "forecast", results_date, "wwatch3"
     )
@@ -119,7 +120,7 @@ def forecast_publish(request):
 )
 def forecast2_publish(request):
     """Render forecast2 figures page."""
-    results_date = arrow.get(request.matchdict["results_date"], "DDMMMYY")
+    results_date = parse_results_date(request)
     figures_available = wave_height_period_figure_group.available(
         "forecast2", results_date, "wwatch3"
     )
